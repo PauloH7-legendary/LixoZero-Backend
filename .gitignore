@@ -1,0 +1,15 @@
+node_modules/
+.env
+/generated/prisma/
+
+# Banco de dados SQLite local
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Configurações locais de ferramentas auxiliares
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

@@ -1,0 +1,63 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Conteineres {
+  id            Int      @id @default(autoincrement())
+  nome_rua      String
+  dia_semana    String
+  tipo_residuo  String
+  data_criacao  DateTime @default(now())
+  dados_geojson String
+}
+
+model RotasColeta {
+  id            Int      @id @default(autoincrement())
+  nome_rua      String
+  dia_semana    String
+  tipo_residuo  String
+  data_criacao  DateTime @default(now())
+  dados_geojson String
+}
+
+model Usuarios {
+  id           Int      @id @default(autoincrement())
+  nome         String
+  email        String   @unique
+  senha_hash   String
+  is_admin     Boolean  @default(false)
+  data_criacao DateTime @default(now())
+
+  tokens_recuperacao TokensRecuperacaoSenha[]
+  denuncias          Denuncia[]
+}
+
+model TokensRecuperacaoSenha {
+  id           Int      @id @default(autoincrement())
+  token_hash   String   @unique
+  usuario_id   Int
+  expires_at   DateTime
+  usado        Boolean  @default(false)
+  data_criacao DateTime @default(now())
+
+  usuario Usuarios @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+}
+
+model Denuncia {
+  id          Int       @id @default(autoincrement())
+  usuarioId   Int?
+  usuario     Usuarios? @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+  localizacao String
+  foto        String?
+  descricao   String
+  status      String    @default("PENDENTE")
+  dataCriacao DateTime  @default(now())
+  dataColeta  DateTime?
+  arquivada   Boolean   @default(false)
+}
