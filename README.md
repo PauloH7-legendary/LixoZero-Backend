@@ -43,7 +43,7 @@ Para executar o projeto, é necessário ter instalado:
 ### 5.1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/PauloH7-legendary/LixoZero-Backend.git
 ```
 
 Entre na pasta do projeto:
